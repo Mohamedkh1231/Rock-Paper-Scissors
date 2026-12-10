@@ -1,35 +1,54 @@
-# Rock Paper Scissors AI Game 🎮🤖
+# Rock Paper Scissors AI | Real-Time Gesture Recognition
 
-An interactive, real-time Rock Paper Scissors game powered by a Convolutional Neural Network (CNN) and OpenCV. The application recognizes hand gestures using your webcam or DroidCam and lets you play against an AI opponent in real time.
+A computer vision game that classifies webcam hand gestures using a CNN and plays against a randomized computer opponent.
 
----
+**Stack:** Python · TensorFlow · Keras · OpenCV · NumPy
 
-## 📌 Features
+## Architecture
 
-* **Real-time Gesture Recognition:** Detects Rock, Paper, and Scissors gestures instantly using deep learning.
-* **Focused ROI Processing:** Uses a central Region of Interest (ROI) box to optimize computer vision predictions.
-* **Game State Management:** Handles transitions smoothly between Waiting, Countdown, and Result states.
-* **Live Scoreboard:** Displays real-time scores (Player vs. AI, Draws), round count, and prediction confidence on the screen.
+```mermaid
+flowchart LR
+ A[Webcam] --> B[Center ROI]
+ B --> C[Resize and normalize]
+ C --> D[CNN inference]
+ D --> E[Gesture and confidence]
+ E --> F[Game logic and scoreboard]
+```
 
----
+## Features
 
-## 🛠️ Requirements
+- Real-time classification of rock, paper and scissors.
+- Central region of interest with 128 × 128 image preprocessing.
+- Countdown, round results and live scoreboard.
+- On-screen prediction confidence.
 
-Ensure you have **Python 3.8+** installed before running the project.
-
-### Dependencies
-
-* `opencv-python`
-* `tensorflow`
-* `numpy`
-
----
-
-## 🚀 Installation & Setup
-
-### 1. Install Dependencies
-
-Run the following command in your terminal:
+## Getting started
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/Mohamedkh1231/Rock-Paper-Scissors.git
+cd Rock-Paper-Scissors
+python -m pip install opencv-python tensorflow numpy
+```
+
+The application expects `rock_paper_scissors_cnn.keras` in the project directory. The model file is not currently included in the repository. Use the included training notebook to prepare the model before running:
+
+```bash
+python APP.py
+```
+
+Press Space to start a round and Q to quit. A working webcam is required.
+
+## Repository structure
+
+| File | Purpose |
+|---|---|
+| `APP.py` | Live inference and game logic |
+| `Rock_Paper_Scissors_Real_Time_Gesture_Recognition.ipynb` | Model development notebook |
+
+## Limitations
+
+Predictions depend on lighting, camera placement and gesture visibility. The computer opponent selects moves randomly; the CNN recognizes the player's gesture rather than learning game strategy.
+
+---
+
+[Author: Mohamed Khaled](https://github.com/Mohamedkh1231)
